@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#17251f" />
+  <meta name="description" content="Catch That Boy! A Nigerian 3D sibling chase game." />
+  <title>Catch That Boy!</title>
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+
+    <section id="menu" class="screen">
+      <div class="menu-card">
+        <div class="eyebrow">A NIGERIAN SIBLING CHASE</div>
+        <h1>CATCH <span>THAT BOY!</span></h1>
+        <p class="tagline">You can run. But can you dodge?</p>
+        <div class="mode-picker">
+          <button class="mode active" data-mode="escape">
+            <strong>RUN AWAY</strong><small>Play as the younger one</small>
+          </button>
+          <button class="mode" data-mode="chase">
+            <strong>CHASE HIM</strong><small>Play as the big brother</small>
+          </button>
+        </div>
+        <button id="start-button" class="primary">START THE CHASE <span>→</span></button>
+        <div class="menu-foot">WASD / ARROWS · SPACE TO JUMP · DOWN TO SLIDE</div>
+      </div>
+    </section>
+
+    <section id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-chip"><small>SCORE</small><strong id="score">0</strong></div>
+        <div class="hud-chip center"><small>ROOM</small><strong id="room-name">LIVING ROOM</strong></div>
+        <div class="hud-chip"><small>BEST</small><strong id="best">0</strong></div>
+        <button id="pause-button" class="icon-button" aria-label="Pause">Ⅱ</button>
+      </div>
+      <div class="chase-meter"><div class="meter-label"><span id="distance-label">BROTHER'S DISTANCE</span><b id="distance-value">SAFE</b></div><div class="meter-track"><div id="meter-fill"></div></div></div>
+      <div class="hud-bottom">
+        <div class="status-pill" id="combo">COMBO ×1</div>
+        <div class="status-pill" id="item-status">SHOE READY</div>
+      </div>
+    </section>
+
+    <section id="pause-screen" class="screen hidden">
+      <div class="dialog">
+        <div class="eyebrow">TAKE A BREATHER</div><h2>CHASE PAUSED</h2>
+        <button id="resume-button" class="primary">RESUME</button>
+        <button id="restart-button" class="secondary">RESTART RUN</button>
+        <button id="quit-button" class="text-button">MAIN MENU</button>
+      </div>
+    </section>
+
+    <section id="gameover-screen" class="screen hidden">
+      <div class="dialog">
+        <div class="eyebrow">THE CHASE IS OVER</div><h2 id="end-title">HE CAUGHT YOU!</h2>
+        <div class="final-score"><small>YOUR SCORE</small><strong id="final-score">0</strong></div>
+        <p id="end-message">That was close. Run it back!</p>
+        <button id="play-again-button" class="primary">PLAY AGAIN</button>
+        <button id="end-menu-button" class="text-button">MAIN MENU</button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+    <div id="mobile-controls" class="hidden">
+      <div class="move-controls">
+        <button data-action="left" aria-label="Move left">←</button>
+        <button data-action="right" aria-label="Move right">→</button>
+      </div>
+      <div class="action-controls">
+        <button data-action="slide">SLIDE</button>
+        <button data-action="jump">JUMP</button>
+        <button data-action="attack" class="attack">THROW</button>
+      </div>
+    </div>
+    <div id="loading">GETTING THE HOUSE READY…</div>
+  </div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
